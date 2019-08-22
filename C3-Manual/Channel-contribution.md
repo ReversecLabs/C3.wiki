@@ -1,3 +1,4 @@
 ## Everything one need to know in order to create a working C3 Channel.
 
 - Channel has available CommandId on upper 2 bytes = 32k of Commands. CmdIDs in range <32000 ; 65535> are reserved for **internal C3 usage**.
+- OnSend should return 0 if caouldn't send packet at all (e.g. connection was closed) in the future we'll add a special exception that controls how long the Device is out (e.g. if couldn't connect for 10 consequtive trials then you can throw SpecialException{ 1minute } to sleep for thos 10mins then try again, etc. If the Channel is in unrestorable error state, it should throw DetachMeException.
