@@ -2,6 +2,7 @@
 
 TODOs:
 - Explicitly state somewhere about that Gateway <-> Controller port need not be forwarded/opened if both run on the same machine.
+- Dockerised release.
 - OneDrive: error 429 if running >= xxx instances on one machine with one token.
 - How to reset Controller, Gateway.
 - MTU: Minimal length of any packet in C3 is 64Bytes. Channel needs to be able to send at least this portion of data. Receiver will ignore shorter chunk. Sender will resend this portion of data in next attempt. This behavior does not affect complete packets, that are shorter than 64 bytes
