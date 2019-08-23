@@ -1,1 +1,22 @@
 ### WebController - scripts, usage, tips & tricks.
+run from soucres (in Backend folder)
+```
+cd Src/WebController/Backend
+dotnet run [-c Release]
+```
+run on custom (multiple) address:port, use https
+```
+dotnet run --urls="http://192.168.183.1:8080;https://192.168.183.1:8443"
+```
+Compile
+```
+cd Src/WebController/Backend
+dotnet publish -c Release
+```
+run compiled (in publish folder)
+```
+cd Bin/WebController/Release/netcoreapp2.2/publish
+# edit appsettings.json : Point Customizer.payloadTemplateDir to directory with c3 gateway and relay binaries eg: "../../../.."
+dotnet C3WebController.dll --urls="http://192.168.183.1:8080;https://192.168.183.1:8443"
+```
+
