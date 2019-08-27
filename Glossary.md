@@ -11,5 +11,5 @@
 - `Connectors`
 - `Routes`
 - `AgentId, BuildId`
-- `Update delay and jitter`
+- `Update Delay Jitter`
 
