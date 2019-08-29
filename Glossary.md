@@ -13,8 +13,7 @@
 - `Devices` - Devices is common name of Channel and Peripherals. This abstraction is created to generalize interfaces that can be used on NodeRelays. They are stored, and accessed by same mechanisms and have dedicated thread to asynchronously fetch data for Relay.
 - `DeviceId` - Id generated for each Device in Relay.
 - `AgentId` - Id generated for each NodeRelay. Many instances from same executable will have different AgentId, that will be used to address instance after it was accepted in network. 
-- `AgentId, BuildId`
-- `Routes`
-
-- `Update Delay Jitter`
-
+- `BuildId` - Id generated and hard coded in Relay during creation. Unchanged by reboots. It is used to to block compromised builds. BuildId is currently used to determine Relay configuration, without need to send it when joining network. In the future, when many release version can be used in same network, this id will be used to determine which interfaces, commands and functionality will be supported by outdated relays.
+- `RouteId` - Pair of AgentId and DeviceId. Used to address device in specific Relay. Can be used to specify through which device Relay will receive sent packet.
+- `Routes` - Each Relay knows limited number of relays that are using it to access network. When message addressed to Relay `Bravo` is received by relay `Alpha` it will search routing table to determine Channel that must be used to forward packet. 
+- `Update Delay Jitter` - Relay send outgoing traffic as soon as data is ready, but to receive data, Channel must be periodically checked for awaiting traffic. Update Dellay Jitter determines range in which reviving method will be called.
