@@ -20,3 +20,5 @@ cd Bin/WebController/Release/netcoreapp2.2/publish
 dotnet C3WebController.dll --urls="http://192.168.183.1:8080;https://192.168.183.1:8443"
 ```
 
+_Warning_ : After restarting the WebController with `RestartWebController.cmd` or deleting the `C3API.db` file **only** new gateways (started without `GatewaySnapshot.json`) can be connected to the WebController. Otherwise WebController will not register the gatewaym, and start logging errors.
+
