@@ -5,7 +5,7 @@
 - `Node Relays` - Relays used as C3 implants. Nodes knowledge about network is limited. They can be tasked with staging peripherals, and transporting information from others parts of network.
 - `Interfaces` - Interfaces are common names for types registered in C3 that can send and receive data. Interfaces can be divided to Channels, Peripherals and Connectors.
 - `Channels` - Types used to transport date between relays. Relay opens channel, and establishes communication with other corresponding channel on other relay. Connection must be unique, channels are working in pairs and do not support one to many transmission.
-- `Negotiation Channels` - Special version of channel used to attaching unspecified number of relays to network. When relay that already is part of network receive negotiation protocol, sides will generate and exchange parameters of new connection. Many instances can negotiate parameters at the same time, and all will establish unique connection. Negotiators can only support negotiation protocol, and will fail to deliver any other packet.
+- `Negotiation Channels` - Special version of channel used to attaching unspecified number of relays to network. When relay that already is part of network receive negotiation protocol, sides will generate and exchange parameters of new connection. Many instances can negotiate parameters at the same time, and all will establish unique connection. Negotiation version  are generated from normal channels, if input and output direction can be clearly distinguished in the channel implementation.  Negotiators can only support negotiation protocol, and will fail to deliver any other packet.
 - `Gateway Return Channel (GRC)`
 - `Peripherals`
 - `Connectors`
