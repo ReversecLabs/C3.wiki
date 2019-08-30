@@ -1,7 +1,7 @@
 ### C3 consists of enormous number of terms. This is a dirty list of C3 definitions.
 
 - `Relays` - C3 stand-alone pieces of C3 Networks. They communicate through Interfaces. There are two types of Relays: Gate Relays (a.k.a. Gateways) and Node Relays.
-- `Gateway` - a special Relay that controls one C3 Network. It is a bridge that connects and translates communication between UI and the network itself, as well as can communicate with external tools using Connectors. If Gateway is down, whole C3 network is unable to operate. Gateways should always be hosted on attacker's side ("away from victims").
+- `Gateway` - a special Relay that controls one C3 Network. It is a bridge that connects and translates communication between UI and the network itself, as well as can communicate with external tools using Connectors. If Gateway is down, whole C3 network is unable to operate. Gateways should always be hosted within attacker-controlled infrastructure.
 - `Node Relays` - Remote Relays used to turn victim machines into control points of the Network. They are also hosts for add-ons - C3 Devices - which they use to communicate internally (within C3 Network) and externally (e.g. RATs).
 - `Interfaces` - Interfaces are C3 types that are able to transport data. They are always connected to some Relay and their purpose is to extend Relay's capability. Currently there are 3 types of Interfaces: Channels, Peripherals and Connectors.
 - `Channels` - Types used to transport data between relays. Relay opens channel, and establishes communication with corresponding channel on other relay. Connection must be unique, channels are working in pairs and do not support one to many transmission.
