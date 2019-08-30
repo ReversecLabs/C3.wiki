@@ -1,4 +1,8 @@
 ### WebController - scripts, usage, tips & tricks.
+
+dodać coś o skryptach RestartWebController.cmd i StartWebController.cmd.
+
+
 run from soucres (in Backend folder)
 ```
 cd Src/WebController/Backend
