@@ -1,4 +1,5 @@
 # C3 - Custom Command and Control
+![image9](uploads/c781ddcfc181e177cffe0cdfb7bc4b74/image9.jpg)
 
 Threat actors are increasingly being seen to use innovative and covert command and control (C2) channels as part of their campaigns. For security providers to provide representative simulations they must also develop equivalent capability. Custom Command and Control (C3) is MWR's solution to this problem, and provides three notable contributions:
 
