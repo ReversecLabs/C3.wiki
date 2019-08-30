@@ -1,10 +1,10 @@
 ### C3 consists of enormous number of terms. This is a dirty list of C3 definitions.
 
-- `Relays` - stand-alone pieces of C3 Networks. They communicate using Interfaces. There are two types of Relays: Gate Relays (or Gateways) and Node Relays.
-- `Gateway` - a special Relay that controls one C3 network. A C3 network cannot operate without an operational Gateway. The Gateway is the bridge back to the attacker’s infrastructure from Node Relays. The Gateway is also responsible for communicating back to a third-party C2 server (such as Cobalt Strike’s Teamserver). Gateways should always be hosted within attacker-controlled infrastructure.
-- `Node Relay` - an executable to be launched on a compromised host. Node Relays communicate through Devices either between one another or back to the Gateway.
-- `Interfaces` - a high level name given to anything that facilitates the sending and receiving of data within a C3 network. They are always connected to some Relay and their purpose is to extend Relay's capability. Currently there are three types of Interfaces: Channels, Peripherals and Connectors.
-- 'Devices' - common name for Channels and Peripherals. This abstraction is created to generalize Interfaces able to be used on Node Relays.
+- `Relays` - stand-alone pieces of C3 Networks. They communicate using `Interface`s. There are two types of Relays: `Gate Relays` (or `Gateway`s) and `Node Relay`s.
+- `Gateway` - a special `Relay` that controls one C3 Network. A C3 Network cannot operate without an operational `Gateway`. The `Gateway` is the bridge back to the attacker’s infrastructure from `Node Relay`s. The `Gateway` is also responsible for communicating back to a third-party C2 server (such as Cobalt Strike’s Teamserver). `Gateway`s should always be hosted within attacker-controlled infrastructure.
+- `Node Relay` - an executable to be launched on a compromised host. `Node Relay`s communicate through `Devices` either between one another or back to the `Gateway`.
+- `Interface` - a high level name given to anything that facilitates the sending and receiving of data within a C3 network. They are always connected to some `Relay` and their purpose is to extend `Relay`'s capability. Currently there are three types of `Interface`s: `Channel`s, `Peripheral`s and `Connector`s.
+- 'Devices' - common name for `Channel`s and `Peripheral`s. This abstraction is created to generalize `Interface`s able to be used on `Node Relays`.
 - `Channels` - an Interface used to transport data between two Relays. Channels works in pairs and do not support the one-to-many transmission (see Negotiation Channels).
 - `Negotiation Channel` - a special Channel capable of establishing regular Channel connections with multiple Relays. The negotiation process is fully automatic. Negotiation Channels support only negotiation protocol and cannot be used in any other transmission.
 - `Gateway Return Channel (GRC)` - the configured channel that a Relay will use to send data back to the Gateway. GRC may be a route through another Relay. The first Channel (initial) on a Node Relay is automatically set as GRC for that Node Relay.
