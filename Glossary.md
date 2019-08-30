@@ -12,7 +12,7 @@
 - `Connectors` - an integration with a third-party command and control framework. For instance the ‘External C2’ interface exposed by Cobalt Strike’s Teamserver through the externalc2_start command.
 - `Binders` - common name for `Peripherals` and `Connectors`.
 - `Device ID` - a dynamic ID that uniquely addresses one `Device` on a `Relay`.
-- `Agent ID` - a dynamic ID that uniquely addresses one `Node Relay` in a particular C3 Network. `Node Relay` instantiated from the same executable will have different `Agent IDs`.
+- `Agent ID` - a dynamic ID that uniquely addresses a `Node Relay`. `Node Relay` instantiated from the same executable will have different `Agent IDs`.
 - `Build ID` - a static ID that is built into every `Relay`. Stays unchanged over reboots. Can be used to to block compromised `Node Relays`.
 - `Route ID` - a pair of an `Agent ID` and a `Device ID`. Used to describe one "path" to a `Node Relay` (one `Node Relay` might be reachable via many `Routes`).
 - `Routes` - a "path" to a `Node Relay`. Every `Relay` keeps a table of all of their child `Relays` (and grandchildren, grand-grandchildren, and so on) along with `Channel` `Device IDs` used to reach that particular `Relay` (see `Route ID`). When a packet from the `Gateway` arrives, routing table is used to choose appropriate `Channel` to send the packet to the recipient. 
