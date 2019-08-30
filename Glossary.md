@@ -2,7 +2,7 @@
 
 - `Relays` - C3 stand-alone pieces of C3 Networks. They communicate through Interfaces. There are two types of Relays: Gate Relays (a.k.a. Gateways) and Node Relays.
 - `Gateway` - a special Relay that controls one C3 Network. It is a bridge that connects and translates communication between UI and the network itself, as well as can communicate with external tools using Connectors. If Gateway is down, whole C3 network is unable to operate. Gateways should always be hosted on attacker's side ("away from victims").
-- `Node Relays` - Relays used as C3 implants. Nodes knowledge about network is limited. They can be tasked with staging peripherals, and transporting information from others parts of network.
+- `Node Relays` - Remote Relays used to turn victim machines to control points of the Network. Nodes knowledge about network is limited. They can be tasked with staging peripherals, and transporting information from others parts of network.
 - `Interfaces` - Interfaces are common names for types registered in C3 that can send and receive data. Interfaces can be divided to Channels, Peripherals and Connectors.
 - `Channels` - Types used to transport date between relays. Relay opens channel, and establishes communication with other corresponding channel on other relay. Connection must be unique, channels are working in pairs and do not support one to many transmission.
 - `Negotiation Channels` - Special version of channel used to attaching unspecified number of relays to network. When relay that already is part of network receive negotiation protocol, sides will generate and exchange parameters of new connection. Many instances can negotiate parameters at the same time, and all will establish unique connection. Negotiation version  are generated from normal channels, if input and output direction can be clearly distinguished in the channel implementation.  Negotiators can only support negotiation protocol, and will fail to deliver any other packet.
@@ -17,3 +17,4 @@
 - `RouteId` - Pair of AgentId and DeviceId. Used to address device in specific Relay. Can be used to specify through which device Relay will receive sent packet.
 - `Routes` - Each Relay knows limited number of relays that are using it to access network. When message addressed to Relay `Bravo` is received by relay `Alpha` it will search routing table to determine Channel that must be used to forward packet. 
 - `Update Delay Jitter` - Relay send outgoing traffic as soon as data is ready, but to receive data, Channel must be periodically checked for awaiting traffic. Update Delay Jitter determines range in which reviving method will be called.
+- `C3 Network` or just `Network` (capital letter) - 
