@@ -1,12 +1,9 @@
-# C3 - Custom Command and Control
-![image9](uploads/c781ddcfc181e177cffe0cdfb7bc4b74/image9.jpg)
+# C3
 
-Threat actors are increasingly being seen to use innovative and covert command and control (C2) channels as part of their campaigns. For security providers to provide representative simulations they must also develop equivalent capability. Custom Command and Control (C3) is MWR's solution to this problem, and provides three notable contributions:
+![C3](Res/C3.jpg)
 
-1. The introduction of a framework for the rapid prototyping of new C2 channels, which seamlessly integrates with Cobalt Strike. 
+C3 (Custom Command and Control) is a tool that allows Red Teams to rapidly develop and utilise esoteric command and control channels (C2). It's a framework that extends other red team tooling, such as the commercial Cobalt Strike (CS) product via [ExternalC2](https://www.cobaltstrike.com/downloads/externalc2spec.pdf), which is supported at release. It allows the Red Team to concern themselves only with the C2 they want to implement; relying on the robustness of C3 and the CS tooling to take care of the rest. This efficiency and reliability enable Red Teams to operate safely in critical client environments (by assuring a professional level of stability and security); whilst allowing for safe experimentation and rapid deployment of customised Tactics, Techniques and Procedures (TTPs). Thus, empowering Red Teams to emulate and simulate an adaptive real-world attacker.
 
-2. The ability of "implants" (NodeRelays in C3 terminology) that use this framework to dynamically adapt and use alternative C2 channels in order to support covert activity and hinder the efforts of security monitoring teams.
+## Usage
 
-3. The ability of C3 relays to be chained together to allow arbitrary C2 channel usage at multiple levels.
-
-The current implementation of C3 is designed to work with the external C2 interface within Cobalt Strike. In brief, this interface allows Cobalt Strike traffic to effectively be "man-in-the-middled" and re-routed over arbitrary mediums, rather than simply relying on the HTTP(S) and DNS C2 channels supported within Cobalt Strike itself.  If you would like more information on external C2, it is highly recommended that you read [Raphael Mudge's whitepaper](https://www.cobaltstrike.com/downloads/externalc2spec.pdf) introducing the functionality.
+See [this](https://labs.mwrinfosecurity.com/tools/c3) blog post for a detailed tutorial. 
