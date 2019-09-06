@@ -1,7 +1,7 @@
 ### WebController - scripts, usage, tips & tricks.
 
 - Root C3 folder contains `StartWebController.cmd` and `RestartWebController.cmd` scripts for fast launching of the WebController. The second one clears Controller's database before running it.
-- Run from sources:
+- Run from sources: (This will use `appsettings.Development.json`)
 ```
 cd Src/WebController/Backend
 dotnet run [-c Release]
@@ -20,7 +20,7 @@ dotnet run --urls="http://192.168.183.1:8080;https://192.168.183.1:8443"
 cd Src/WebController/Backend
 dotnet publish -c Release
 ```
-- Run compiled (in publish folder):
+- Run compiled (in publish folder): (`This will use appsettings.json`)
 ```
 cd Bin/WebController/Release/netcoreapp2.2/publish
 # edit appsettings.json - point Customizer.payloadTemplateDir to a directory with Gateway and Node Relay binaries. E.g.: "../../../..".
