@@ -20,7 +20,7 @@ dotnet run --urls="http://192.168.183.1:8080;https://192.168.183.1:8443"
 cd Src/WebController/Backend
 dotnet publish -c Release
 ```
-- Run compiled (in publish folder): (`This will use appsettings.json`)
+- Run compiled (in publish folder): (This will use `appsettings.json`)
 ```
 cd Bin/WebController/Release/netcoreapp2.2/publish
 # edit appsettings.json - point Customizer.payloadTemplateDir to a directory with Gateway and Node Relay binaries. E.g.: "../../../..".
