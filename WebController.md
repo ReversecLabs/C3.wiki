@@ -6,7 +6,7 @@
 cd Src/WebController/Backend
 dotnet run [-c Release]
 ```
-- Run *in Debug mode*:
+- Run *in Debug mode*: (This will use `appsettings.Development.json`)
 ```
 cd Src/WebController/Backend
 dotnet run -c Debug
