@@ -21,7 +21,10 @@ The second consideration to make is the ability for the given framework to accep
 Finally, for ease of integration it helps if the chosen framework provides access to implants that communicate with each other over internal communication channels. Specifically, C3 expects the implants it runs in memory to create a named pipe for which data is read from and written to.
 
 At a high level, the objective of integration would result in the communication flow described in the figure below:
-[Res/figure1.png]
+
+<img src="/Res/ContributionGuide/figure1.png"/>
+
+
 
 ## Getting Started - Code Reuse is Good
 
