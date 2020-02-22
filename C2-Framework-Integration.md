@@ -2,19 +2,19 @@ Covenant is a freely open source C2 framework developed in .NET. Covenant is a c
 
 There are a number of commonalities between C2 frameworks that should be considered prior to integration with C3:
 
-    • Payload generation – all frameworks have some manual or automated way of generating payloads.
+* Payload generation – all frameworks have some manual or automated way of generating payloads.
 
-    • Staging – the majority of frameworks provide access to staged and stageless payloads.
+* Staging – the majority of frameworks provide access to staged and stageless payloads.
 
-    • Implant tracking – any framework that expects to handle multiple implants running across several compromised system must internally track those implants.
+* Implant tracking – any framework that expects to handle multiple implants running across several compromised system must internally track those implants.
 
 In Covenant’s case:
 
-    • Payload generation – Grunts (implants) can be generated from the Web UI or the Web API.
+* Payload generation – Grunts (implants) can be generated from the Web UI or the Web API.
 
-    • Staging – payloads have 3 stages before a fully established C2 channel is setup.
+* Staging – payloads have 3 stages before a fully established C2 channel is setup.
 
-    • Implant tracking – Grunt’s are set with a unique GUID that is sent in any communication for internal tracking.
+* Implant tracking – Grunt’s are set with a unique GUID that is sent in any communication for internal tracking.
 
 The second consideration to make is the ability for the given framework to accept connections and receive implant data. Cobalt Strike for example has the ExternalC2 specification. For Covenant the “Bridge Listener” provides similar functionality.
 
