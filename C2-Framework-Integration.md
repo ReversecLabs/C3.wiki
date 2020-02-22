@@ -23,7 +23,7 @@ Finally, for ease of integration it helps if the chosen framework provides acces
 At a high level, the objective of integration would result in the communication flow described in the figure below:
 FIGURE1
 
-##Getting Started - Code Reuse is Good
+== Getting Started - Code Reuse is Good
 
 The first step for integrating Covenant involves creating the new source files within C3. Initially this is performed by copying the the code from /src/Common/MWR/C3/Interfaces/Connectors/TeamServer.cpp to Covenant.cpp.
 
