@@ -29,7 +29,7 @@ The first step for integrating Covenant involves creating the new source files w
 
 After replacing references to TeamServer, we end up with a number of methods that we simply need to redesign to work with Covenant. Highlighted below are the main functions which require alteration.
 
-```Cpp
+```cpp
 namespace MWR::C3::Interfaces::Connectors
 {
 	/// A class representing communication with Covenant.
