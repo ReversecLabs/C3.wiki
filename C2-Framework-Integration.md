@@ -25,7 +25,39 @@ FIGURE1
 
 ## Getting Started - Code Reuse is Good
 
-The first step for integrating Covenant involves creating the new source files within C3. Initially this is performed by copying the the code from `/src/Common/MWR/C3/Interfaces/Connectors/TeamServer.cpp` to `Covenant.cpp`.
+The first step for integrating Covenant involves creating the new source files within C3. Initially this is performed by copying the the code from `/src/Common/MWR/C3/Interfaces/Connectors/TeamServer.cpp` to `Covenant.cpp`. 
+
+After replacing references to TeamServer, we end up with a number of methods that we simply need to redesign to work with Covenant. Highlighted below are the main functions which require alteration.
+
+```C++
+namespace MWR::C3::Interfaces::Connectors
+{
+	/// A class representing communication with Covenant.
+	struct Covenant : Connector<Covenant>
+	{
+		/// Public constructor.
+		/// @param arguments factory arguments.
+		Covenant(ByteView arguments);
+                <...Snipped...>
+        }
+<...Snipped...>
+}
+
+MWR::C3::Interfaces::Connectors::Covenant::Covenant(ByteView arguments)
+{
+<...Snipped...>
+}
+
+MWR::ByteVector MWR::C3::Interfaces::Connectors::Covenant::GeneratePayload(ByteView binderId, std::string pipename, uint32_t delay, uint32_t jitter, uint32_t connectAttempts)
+{
+<...Snipped...>
+}
+
+MWR::ByteView MWR::C3::Interfaces::Connectors::Covenant::GetCapability()
+{
+<...Snipped...>
+}
+```
 
 
 
