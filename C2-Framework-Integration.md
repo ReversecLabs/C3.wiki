@@ -69,7 +69,7 @@ It is also worth noting that Covenant provides access to a RESTful API, of which
 
 With the relevant code in place, the next stage involves working towards payload generation. There are multiple steps required to achieve this goal. First and foremost, Covenant requires an active listener prior to allowing a payload to be generated. 
 
-*Stage 1 - Getting User Input*
+**Stage 1 - Getting User Input**
 
 The first function to be implemented is `GetCapability`, this is the form that users interact with when the create a new Covenant connector. Covenant's API requires authentication, as such we will need the user to specify at minimum a username, password, the location of the Covenant instance, and a port for the C2Bridge (to be discussed shortly).
 
@@ -132,7 +132,19 @@ MWR::ByteView MWR::C3::Interfaces::Connectors::Covenant::GetCapability()
 )";
 }
 ```
+The resulting form is shown in the next figure. Note that no changes were made to the actual web interface of C3.
+FIGURE2
 
+**Stage 2 - Handle User Input**
+
+Once this form is submitted the only thing we need to know is that the connector's constructor is called and passed a `ByteView` containing the user supplied arguments. As well as adding the form above, we also made sure to create member variables for the Covenant connector object that will store the user supplied arguments. As such, when the constructor is called we are able to retrieve and store the arguments by simply doing:
+
+```c++
+MWR::C3::Interfaces::Connectors::Covenant::Covenant(ByteView arguments)
+{
+	std::tie(m_ListeningPostPort, m_webHost, m_username, m_password) = arguments.Read<uint16_t, std::string, std::string, std::string>();
+<...Snipped...>
+```
 
 
 
