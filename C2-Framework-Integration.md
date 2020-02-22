@@ -59,6 +59,80 @@ MWR::ByteView MWR::C3::Interfaces::Connectors::Covenant::GetCapability()
 }
 ```
 
+It is also worth noting that Covenant provides access to a RESTful API, of which the following methods will aid in the integration of this framework:
+
+* `/api/users/login` – a POST request that provides us with a JWT token for use in subsequent requests.
+* `/listener/createbridge` – not part of the API, but allows the client to create a C2Bridge listener.
+* `/api/launchers/binary` – PUT and GET requests are used to populate a Grunt template and then retrieve the Base64 encoded shellcode respectively.
+
+## Setting up a Listener
+
+With the relevant code in place, the next stage involves working towards payload generation. There are multiple steps required to achieve this goal. First and foremost, Covenant requires an active listener prior to allowing a payload to be generated. 
+
+*Stage 1 - Getting User Input*
+
+The first function to be implemented is `GetCapability`, this is the form that users interact with when the create a new Covenant connector. Covenant's API requires authentication, as such we will need the user to specify at minimum a username, password, the location of the Covenant instance, and a port for the C2Bridge (to be discussed shortly).
+
+This is achieved through the code below:
+```c++
+MWR::ByteView MWR::C3::Interfaces::Connectors::Covenant::GetCapability()
+{
+	return R"(
+	{
+	"create":
+	{
+		"arguments":
+		[
+			{
+				"type": "uint16",
+				"name": "C2BridgePort",
+				"min": 2,
+				"defaultValue": 8000,
+				"randomize": true,
+				"description": "The port for the C2Bridge Listener if it doesn't already exist."
+			},
+			{
+				"type": "string",
+				"name": "Covenant Web Host",
+				"min": 1,
+				"defaultValue": "https://127.0.0.1:7443/",
+				"description": "Host for Covenant - eg https://127.0.0.1:7443/"
+			},
+			{
+				"type": "string",
+				"name": "Username",
+				"min": 1,
+				"description": "Username to authenticate"
+			},
+			{
+				"type": "string",
+				"name": "Password",
+				"min": 1,
+				"description": "Password to authenticate"
+			}
+		]
+	},
+	"commands":
+	[
+		{
+			"name": "Close connection",
+			"description": "Close socket connection with TeamServer if beacon is not available",
+			"id": 1,
+			"arguments":
+			[
+				{
+					"name": "Route Id",
+					"min": 1,
+					"description": "Id associated to beacon"
+				}
+			]
+		}
+	]
+}
+)";
+}
+```
+
 
 
 
